@@ -1,4 +1,4 @@
--- DeepSea Vision Database Schema
+-- DeepSea Vision Database Schema (PostgreSQL)
 
 -- Alerts table
 CREATE TABLE IF NOT EXISTS alerts (
@@ -13,11 +13,12 @@ CREATE TABLE IF NOT EXISTS alerts (
     requires_action BOOLEAN DEFAULT FALSE,
     frame_id INTEGER,
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_timestamp (timestamp),
-    INDEX idx_threat_level (threat_level),
-    INDEX idx_alert_type (alert_type)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX IF NOT EXISTS idx_alerts_timestamp ON alerts(timestamp);
+CREATE INDEX IF NOT EXISTS idx_alerts_threat_level ON alerts(threat_level);
+CREATE INDEX IF NOT EXISTS idx_alerts_alert_type ON alerts(alert_type);
 
 -- Tracking history table
 CREATE TABLE IF NOT EXISTS tracking_history (
@@ -33,10 +34,11 @@ CREATE TABLE IF NOT EXISTS tracking_history (
     speed FLOAT,
     direction VARCHAR(20),
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_track_id (track_id),
-    INDEX idx_timestamp (timestamp)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX IF NOT EXISTS idx_tracking_track_id ON tracking_history(track_id);
+CREATE INDEX IF NOT EXISTS idx_tracking_timestamp ON tracking_history(timestamp);
 
 -- System logs table
 CREATE TABLE IF NOT EXISTS system_logs (
@@ -44,13 +46,14 @@ CREATE TABLE IF NOT EXISTS system_logs (
     level VARCHAR(20),
     agent_id VARCHAR(100),
     message TEXT,
-    metadata JSON,
+    metadata JSONB,
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_level (level),
-    INDEX idx_agent_id (agent_id),
-    INDEX idx_timestamp (timestamp)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX IF NOT EXISTS idx_logs_level ON system_logs(level);
+CREATE INDEX IF NOT EXISTS idx_logs_agent_id ON system_logs(agent_id);
+CREATE INDEX IF NOT EXISTS idx_logs_timestamp ON system_logs(timestamp);
 
 -- Session/Health metrics table
 CREATE TABLE IF NOT EXISTS system_metrics (
@@ -63,9 +66,10 @@ CREATE TABLE IF NOT EXISTS system_metrics (
     tracked_objects INTEGER,
     current_threat_level VARCHAR(20),
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_timestamp (timestamp)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX IF NOT EXISTS idx_metrics_timestamp ON system_metrics(timestamp);
 
 -- Object statistics table
 CREATE TABLE IF NOT EXISTS object_statistics (
@@ -75,7 +79,8 @@ CREATE TABLE IF NOT EXISTS object_statistics (
     avg_confidence FLOAT,
     avg_speed FLOAT,
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_class_name (class_name),
-    INDEX idx_timestamp (timestamp)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX IF NOT EXISTS idx_object_stats_class ON object_statistics(class_name);
+CREATE INDEX IF NOT EXISTS idx_object_stats_timestamp ON object_statistics(timestamp);
