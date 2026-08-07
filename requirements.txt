@@ -1,0 +1,33 @@
+# Core Backend (Python 3.14 compatible versions)
+fastapi>=0.109.0
+uvicorn>=0.25.0
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+
+# Video & Image Processing
+opencv-python>=4.9.0
+numpy>=1.26.0
+pillow>=10.1.0
+
+# AI & Detection (optional - lighter versions)
+torch>=2.2.0
+torchvision>=0.17.0
+ultralytics>=8.1.0
+
+# Tracking
+filterpy>=1.4.2
+
+# Database
+psycopg2-binary>=2.9.9
+sqlalchemy>=2.0.23
+
+# WebSocket & Streaming
+websockets>=12.0
+python-multipart>=0.0.6
+
+# Utils
+aiofiles>=23.2.0
+scipy>=1.12.0
+
+# Logging & Monitoring
+python-json-logger>=2.0.7
