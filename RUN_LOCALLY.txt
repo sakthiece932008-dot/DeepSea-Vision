@@ -1,0 +1,151 @@
+﻿╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║         DeepSea Vision - Local Startup Instructions            ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+PREREQUISITES:
+✓ Python 3.9+
+✓ Node.js 16+
+✓ USB Camera (optional, can test without)
+
+SETUP OPTIONS:
+
+Option 1: AUTOMATED SETUP (Windows)
+─────────────────────────────────────
+1. Run: .\setup.bat
+2. Follow the on-screen instructions
+
+Option 2: MANUAL SETUP (All Platforms)
+─────────────────────────────────────
+1. Create Python virtual environment:
+   python -m venv venv
+   
+2. Activate virtual environment:
+   Windows:     venv\Scripts\activate.bat
+   macOS/Linux: source venv/bin/activate
+
+3. Install Python dependencies:
+   pip install -r requirements.txt
+
+4. Install frontend dependencies:
+   cd frontend && npm install
+
+5. Copy environment template:
+   cp configs/.env.example configs/.env
+
+STARTING THE SYSTEM:
+
+Terminal 1 - Backend Server:
+────────────────────────────
+cd backend
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+Expected output:
+✓ Uvicorn running on http://0.0.0.0:8000
+✓ INFO:     Application startup complete
+✓ Agents initialized
+
+Terminal 2 - Frontend Server:
+────────────────────────────
+cd frontend
+npm start
+
+Expected output:
+✓ React app compiled successfully
+✓ On Your Network: http://localhost:3000
+✓ Press 'q' to quit
+
+Terminal 3 - Open Dashboard:
+────────────────────────────
+Open browser to: http://localhost:3000
+
+You should see:
+✓ Live camera feed (or "Connecting to camera...")
+✓ Real-time threat indicators
+✓ Dashboard with metrics
+✓ Alert system ready
+
+TESTING THE SYSTEM:
+
+1. Verify WebSocket Connection:
+   • Check browser console (F12)
+   • Should see: "WebSocket connected"
+
+2. Test with Video File (if no camera):
+   • Modify CAMERA_DEVICE_ID in configs/.env
+   • Or open video file as camera source
+
+3. Generate Test Alerts:
+   • Low Risk: Any low-confidence detection
+   • Medium Risk: Unknown objects or suspicious movement
+   • High Risk: High-confidence mine/torpedo detection
+
+CONFIGURATION:
+
+Edit configs/.env to customize:
+   CAMERA_DEVICE_ID=0              (Camera index)
+   CAMERA_WIDTH=1280               (Resolution width)
+   CAMERA_HEIGHT=720               (Resolution height)
+   CAMERA_FPS=30                   (Frame rate)
+   MODEL_DETECTION=yolov11n        (Detection model)
+   ALERT_HIGH_THRESHOLD=0.90       (High-risk confidence)
+   ALERT_MEDIUM_THRESHOLD=0.89     (Medium-risk confidence)
+   ALERT_LOW_THRESHOLD=0.60        (Low-risk confidence)
+   API_PORT=8000                   (Backend port)
+   FRONTEND_URL=http://localhost:3000
+
+TROUBLESHOOTING:
+
+Camera Not Found:
+   1. Check device ID: cd backend && python -c "import cv2; print(cv2.VideoCapture(0).isOpened())"
+   2. Try different device ID (0, 1, 2...)
+   3. Update CAMERA_DEVICE_ID in .env
+
+WebSocket Connection Failed:
+   1. Ensure backend is running on port 8000
+   2. Check browser console for errors (F12)
+   3. Verify FRONTEND_URL matches your setup
+
+Model Download Issues:
+   1. Check internet connection
+   2. Run: python -c "from ultralytics import YOLO; YOLO('yolov11n.pt')"
+   3. Models cached in ~/.cache/torch/
+
+No Detections:
+   1. Check camera image quality
+   2. Adjust lighting conditions
+   3. Lower CONFIDENCE_THRESHOLD in .env
+   4. Try different model: yolov8n, yolov10n, etc.
+
+Performance Issues:
+   1. Reduce resolution: CAMERA_WIDTH=640, CAMERA_HEIGHT=480
+   2. Use smaller model: yolov8n.pt instead of yolov11n.pt
+   3. Disable visualization (render less)
+   4. Close other applications to free memory
+
+LOGS:
+
+Backend logs: logs/backend.log
+Agent logs:   logs/agent_*.log
+Alert logs:   logs/alerts.log
+
+View logs in real-time:
+   tail -f logs/backend.log
+
+DOCUMENTATION:
+
+Quick Start:   See QUICKSTART.md
+Full Setup:    See DEPLOYMENT.md
+Architecture:  See ARCHITECTURE.md
+Project Info:  See README.md
+
+SUPPORT:
+
+Issues?  Check DEPLOYMENT.md#troubleshooting
+Questions? Review documentation files
+Need help? Create GitHub issue
+
+═════════════════════════════════════════════════════════════════
+
+Happy monitoring! 🌊🤖
