@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Live Dashboard for Underwater AI Surveillance System",
   "private": true,
+  "homepage": "https://sakthiece932008-dot.github.io/DeepSea-Vision",
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

@@ -8,10 +8,15 @@ export function useWebSocket() {
   const reconnectDelay = useRef(1000);
 
   useEffect(() => {
+    const apiUrl = process.env.REACT_APP_API_URL ||
+      (process.env.NODE_ENV === 'development' ? window.location.origin : null);
+    if (!apiUrl) return;
+
     const connectWebSocket = () => {
       try {
-        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        const wsUrl = `${protocol}//${window.location.host}/api/ws`;
+        const api = new URL(apiUrl, window.location.origin);
+        const protocol = api.protocol === 'https:' ? 'wss:' : 'ws:';
+        const wsUrl = `${protocol}//${api.host}/api/ws`;
         
         const socket = new WebSocket(wsUrl);
 

@@ -90,6 +90,12 @@ DeepSeaVision/
 5. Start backend: `uvicorn backend.main:app --reload`
 6. Start frontend: `npm start`
 
+## GitHub Pages
+
+The React dashboard is deployed to GitHub Pages by `.github/workflows/deploy-pages.yml` when changes are pushed to `simple`. In repository **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
+
+GitHub Pages hosts only the static frontend; the FastAPI backend, camera access, and AI pipeline must run separately. To connect the deployed dashboard to a hosted backend, set the repository Actions variable `DEEPSEA_API_URL` to that backend's HTTPS origin. Its `/api/ws` endpoint must allow WebSocket connections from the Pages site.
+
 ## Phase Breakdown
 
 - **Phase 1**: Agents 1–3 (acquisition, enhancement, detection)
